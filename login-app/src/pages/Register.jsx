@@ -18,11 +18,9 @@ const Register = () => {
     setError('');
 
     try {
-      // 1. Criar usuário no Firebase Authentication
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      // 2. Gravar dados adicionais no Firestore
       await setDoc(doc(db, "usuarios", user.uid), {
         uid: user.uid,
         email: email,
@@ -32,7 +30,6 @@ const Register = () => {
         createdAt: new Date().toISOString()
       });
 
-      // 3. Redirecionar para home ou login após sucesso
       navigate('/home');
     } catch (err) {
       console.error(err);

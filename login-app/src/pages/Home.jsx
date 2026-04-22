@@ -18,8 +18,6 @@ const Home = () => {
 
           if (docSnap.exists()) {
             setUserData(docSnap.data());
-          } else {
-            console.log("No such document!");
           }
         } catch (err) {
           console.error("Error fetching user data:", err);
@@ -27,7 +25,6 @@ const Home = () => {
           setLoading(false);
         }
       } else {
-        // Se não estiver logado, volta para o login
         navigate('/');
       }
     });

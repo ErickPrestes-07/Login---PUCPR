@@ -3,8 +3,6 @@ import { getAnalytics } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyCvpgVcDkPArCDtrmAoetuLk2preZJ9ctM",
   authDomain: "login-puc-web.firebaseapp.com",
@@ -15,11 +13,9 @@ const firebaseConfig = {
   measurementId: "G-95P4KV38V0"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 
-// Inicializa os serviços
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export default app;
